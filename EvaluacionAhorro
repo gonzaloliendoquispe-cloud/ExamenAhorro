@@ -1,0 +1,46 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // 1. Declaración de variables (Requerimiento: string y double)
+        string nombreEstudiante, nombreArticulo;
+        double ahorroDiario, totalAhorrado = 0; // Requerimiento: acumulador
+
+        // 2. Solicitar datos iniciales
+        Console.Write("Ingrese su nombre: ");
+        nombreEstudiante = Console.ReadLine();
+
+        Console.Write("¿Qué artículo desea comprar?: ");
+        nombreArticulo = Console.ReadLine();
+
+        // 3. Bucle para 5 días (Requerimiento: for o while con contador)
+        for (int i = 1; i <= 5; i++)
+        {
+            Console.Write("Ingrese el monto ahorrado el día " + i + ": ");
+            
+            // Requerimiento: Console.ReadLine() con conversión de datos
+            ahorroDiario = double.Parse(Console.ReadLine());
+
+            // Requerimiento: Uso de acumulador (total = total + ahorro)
+            totalAhorrado = totalAhorrado + ahorroDiario;
+        }
+
+        // 4. Mostrar resultados por pantalla
+        Console.WriteLine("\n--- Resumen de Ahorro ---");
+        Console.WriteLine("Estudiante: " + nombreEstudiante);
+        Console.WriteLine("Artículo a comprar: " + nombreArticulo);
+        Console.WriteLine("Total de dinero ahorrado: $" + totalAhorrado);
+
+        // 5. Condición final (Meta: $15.000)
+        if (totalAhorrado >= 15000)
+        {
+            Console.WriteLine("¡Felicitaciones! Tienes lo suficiente para tu artículo.");
+        }
+        else
+        {
+            Console.WriteLine("Sigue ahorrando, aún te falta dinero.");
+        }
+    }
+}
